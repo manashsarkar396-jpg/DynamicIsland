@@ -8,6 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip DynamicIsland.zip
+      - run: |
+          printf "android.useAndroidX=true\norg.gradle.jvmargs=-Xmx2g\n" > DynamicIsland/gradle.properties
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
